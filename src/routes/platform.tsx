@@ -1,21 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-import { InfoPage } from "@/components/defuse/info-page";
-
+import {
+  ExploitInspector,
+  RemediationDiff,
+  SurfaceGraph,
+  ComparisonMatrix,
+} from "@/components/defuse/security-artifacts";
+import { WaitlistTrigger } from "@/components/defuse/waitlist";
+import { ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/platform")({
   head: () => ({
     meta: [
-      { title: "Platform — Defuse Autonomous Security" },
+      { title: "Offensive Engine — Defuse Platform" },
       {
         name: "description",
         content:
-          "See how Defuse discovers attack surfaces, validates exploitable risk, and turns technical proof into engineering-ready findings.",
+          "Inspect Defuse's planned offensive security workflow: surface discovery, multi-identity exploit validation, code remediation, and regression testing.",
       },
-      { property: "og:title", content: "Platform — Defuse Autonomous Security" },
+      { property: "og:title", content: "Offensive Engine — Defuse Platform" },
       {
         property: "og:description",
         content:
-          "Continuous discovery, autonomous probing, and verified findings for modern engineering teams.",
+          "From exposed endpoint to reproducible attack path to verified code patch. Explore illustrative Defuse engine artifacts.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -23,51 +28,54 @@ export const Route = createFileRoute("/platform")({
   }),
   component: PlatformPage,
 });
-
 function PlatformPage() {
   return (
-    <InfoPage
-      eyebrow="the platform"
-      title="From attack surface to actionable proof."
-      description="Defuse connects continuous discovery, safe autonomous probing, and exploit validation in one engineering-focused security loop."
-      sections={[
-        {
-          title: "Discover what changed",
-          description:
-            "Build a living map of public applications, APIs, cloud assets, and identity boundaries as your environment evolves.",
-          bullets: [
-            "Subdomain and shadow API discovery",
-            "Deploy-aware surface mapping",
-            "Exposed secret detection",
-          ],
-        },
-        {
-          title: "Probe with context",
-          description:
-            "Agents select tests based on the technology, authentication model, and business purpose of each asset—not a generic vulnerability checklist.",
-          bullets: [
-            "Business logic testing",
-            "Authentication boundary analysis",
-            "OWASP Top 10 coverage",
-          ],
-        },
-        {
-          title: "Validate before alerting",
-          description:
-            "Every high-severity finding is reproduced in an isolated workflow so your team receives evidence instead of scanner noise.",
-          bullets: [
-            "Reproduction steps and requests",
-            "CWE and severity classification",
-            "Technical proof for every validated finding",
-          ],
-        },
-        {
-          title: "Close the loop",
-          description:
-            "Route findings into the engineering tools your team already uses and automatically retest after a fix ships.",
-          bullets: ["Release-gate feedback", "Fix retesting", "Audit-ready evidence history"],
-        },
-      ]}
-    />
+    <>
+      <section className="info-hero">
+        <div className="site-width">
+          <p className="telemetry mb-6 text-primary">[ OFFENSIVE ENGINE / DEFUSE ]</p>
+          <h1>
+            From exposed endpoint
+            <br />
+            to verified attack path.
+          </h1>
+          <p className="description">
+            Discovery, identity-aware testing, and remediation in one evidence trail. Explore the
+            planned engine workflow through synthetic, reproducible examples.
+          </p>
+        </div>
+      </section>
+      <section className="site-width section-space">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-2xl">01 / Inspect the identity boundary</h2>
+          <span className="telemetry text-critical">CWE-639 · BOLA</span>
+        </div>
+        <ExploitInspector />
+        <div className="artifact-pair mt-14">
+          <div>
+            <h2 className="mb-6 text-2xl">02 / Map the surface</h2>
+            <SurfaceGraph />
+          </div>
+          <div>
+            <h2 className="mb-6 text-2xl">03 / Remediate and replay</h2>
+            <RemediationDiff />
+          </div>
+        </div>
+        <h2 className="mb-7 mt-16 text-2xl">04 / Change the assessment model</h2>
+        <ComparisonMatrix />
+        <div className="info-cta">
+          <div>
+            <h2>Put evidence in your engineering loop.</h2>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Private beta is coming. Reserve your developer access pass.
+            </p>
+          </div>
+          <WaitlistTrigger className="h-11 rounded-sm">
+            Request access
+            <ArrowRight />
+          </WaitlistTrigger>
+        </div>
+      </section>
+    </>
   );
 }

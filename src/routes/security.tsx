@@ -15,7 +15,7 @@ export const Route = createFileRoute("/security")({
       {
         property: "og:description",
         content:
-          "Read-only scoped access, isolated agents, controlled testing, and validated findings.",
+          "Explicit allowlists, bounded execution, short-lived credentials, and redacted evidence.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,7 +28,7 @@ function SecurityPage() {
   return (
     <InfoPage
       eyebrow="safe by design"
-      title="Autonomous does not mean unbounded."
+      title="Explicit scope. No exceptions."
       description="Defuse is designed around explicit scopes, isolated execution, and controlled testing windows so security work stays aligned with your engineering constraints."
       sections={[
         {

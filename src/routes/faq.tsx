@@ -15,7 +15,7 @@ export const Route = createFileRoute("/faq")({
       {
         property: "og:description",
         content:
-          "How autonomous security testing works, stays controlled, and complements your existing security program.",
+          "Practical answers on testing scope, identity context, safety controls, and Defuse early access.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,9 +28,14 @@ function FaqPage() {
   return (
     <InfoPage
       eyebrow="questions, answered"
-      title="What security teams ask before going autonomous."
+      title="Scope, safety, and the first release."
       description="The practical details about scope, safety, testing behavior, and how Defuse fits alongside the tools and programs you already trust."
       sections={[
+        {
+          title: "Is Defuse available now?",
+          description:
+            "Defuse is in development. The interactive traces on this site are illustrative, using synthetic applications and identities. The waitlist is live; onboarding will open in cohorts.",
+        },
         {
           title: "What can Defuse test?",
           description:

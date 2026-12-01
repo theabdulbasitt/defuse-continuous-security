@@ -15,7 +15,7 @@ export const Route = createFileRoute("/services")({
       {
         property: "og:description",
         content:
-          "One autonomous security platform across applications, cloud, releases, and compliance evidence.",
+          "Planned coverage for applications, cloud identities, releases, and audit evidence.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,12 +28,13 @@ function ServicesPage() {
   return (
     <InfoPage
       eyebrow="continuous coverage"
-      title="One agentic layer across your attack surface."
+      title="Security coverage, from endpoint to evidence."
       description="Defuse is being built to cover the full security validation lifecycle, from the first deployed endpoint to the evidence your auditor needs."
       sections={[
         {
-          title: "Autonomous API & Web Pentesting",
-          description: "Continuous testing for the flaws scanners struggle to understand.",
+          title: "Business-Logic API & Web Testing",
+          description:
+            "Multi-identity session analysis, object-level authorization checks, and stateful business-logic testing.",
           bullets: [
             "Business logic flaws",
             "OWASP Top 10",
@@ -50,7 +51,7 @@ function ServicesPage() {
           ],
         },
         {
-          title: "AI Exploit Validation",
+          title: "Reproducible Exploit Validation",
           description: "Turn theoretical signals into reproducible, prioritized engineering work.",
           bullets: [
             "Validated working exploits",

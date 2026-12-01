@@ -32,3 +32,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Public waitlist signups go through a validated TanStack server function and the server-only privileged client; this keeps submissions private while allowing visitors to join without accounts.
+- Keep interactive security demonstrations in the shared security-artifacts module with explicitly synthetic evidence; this reuses the same technical examples without implying live product telemetry.
+- Derive access ticket IDs and referral URLs from the real queue number, preserving the existing waitlist role categories; this keeps confirmations accurate without changing private storage or implying referral rewards.

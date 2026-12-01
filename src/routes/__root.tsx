@@ -10,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { Button } from "@/components/ui/button";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter } from "@/components/defuse/site-footer";
@@ -23,7 +25,7 @@ function NotFoundComponent() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
           [ signal lost ]
         </p>
-        <h1 className="mt-5 text-7xl font-medium tracking-[-0.06em] text-foreground">404</h1>
+        <h1 className="mt-5 text-7xl font-medium text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-medium text-foreground">Page not found</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           The page you’re looking for doesn’t exist or has moved.
@@ -58,7 +60,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Something went wrong on our end. Try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={() => {
               router.invalidate();
               reset();
@@ -66,7 +68,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
           >
             Try again
-          </button>
+          </Button>
           <a
             href="/"
             className="inline-flex h-10 items-center justify-center rounded-lg border border-input bg-background px-4 text-sm font-medium text-foreground transition hover:bg-secondary"
@@ -84,15 +86,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Defuse — Autonomous AI Pentesting" },
+      { title: "Defuse — Continuous Offensive Security" },
       {
         name: "description",
         content:
           "Continuous autonomous security testing with validated, engineering-ready findings.",
       },
       { name: "author", content: "Defuse Security" },
-      { property: "og:title", content: "Defuse — Autonomous AI Pentesting" },
-      { property: "og:description", content: "Security at the speed of software." },
+      { property: "og:title", content: "Defuse — Continuous Offensive Security" },
+      {
+        property: "og:description",
+        content: "Offensive security with reproducible engineering evidence.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

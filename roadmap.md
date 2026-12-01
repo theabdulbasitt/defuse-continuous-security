@@ -1,7 +1,7 @@
-# Defuse launch roadmap
+# Defuse roadmap
 
-- [x] Connect persistent waitlist storage with private access controls
-- [x] Build the premium responsive landing page and supporting content pages
-- [x] Add waitlist validation, role selection, confirmation, and real queue numbers
-- [x] Verify the page, interactions, and one end-to-end waitlist signup
-- [ ] Enable owner alerts to itsabdul740@gmail.com after a sending domain is verified
+- [ ] Redesign all pages and shared navigation in the industrial security design
+- [ ] Build interactive exploit, remediation, discovery, and comparison artifacts
+- [ ] Redesign the waitlist as an access ticket with referral copying; preserve private storage
+- [ ] Verify desktop/mobile, artifact interactions, and real signup storage
+- [ ] Enable owner signup alerts after a sending domain is verified (existing launch dependency)

@@ -1,63 +1,57 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-
 import { Logo } from "@/components/defuse/logo";
 import { WaitlistTrigger } from "@/components/defuse/waitlist";
-
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card/35">
-      <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr] lg:gap-20">
+    <footer className="border-t border-border bg-card">
+      <div className="site-width py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
-              Autonomous security for teams that refuse to choose between shipping fast and staying
-              safe.
+              Offensive security. Engineering evidence.
+              <br />A tighter loop between deploy and defense.
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-background/50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
-              </span>
-              All agents operational
+            <p className="telemetry mt-6 text-primary">[ PRIVATE BETA / COHORT 01 ]</p>
+          </div>
+          <div>
+            <h2 className="telemetry text-muted-foreground">PLATFORM</h2>
+            <div className="footer-links">
+              <Link to="/platform">Exploit validation</Link>
+              <Link to="/services">Attack surface coverage</Link>
+              <Link to="/faq">Early access FAQ</Link>
             </div>
           </div>
           <div>
-            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Explore
-            </h2>
-            <div className="mt-4 flex flex-col items-start gap-3 text-sm">
-              <Link to="/platform" className="text-foreground/75 transition hover:text-primary">
-                Platform
-              </Link>
-              <Link to="/services" className="text-foreground/75 transition hover:text-primary">
-                Services
-              </Link>
-              <Link to="/security" className="text-foreground/75 transition hover:text-primary">
-                Security architecture
-              </Link>
-              <Link to="/faq" className="text-foreground/75 transition hover:text-primary">
-                FAQ
-              </Link>
+            <h2 className="telemetry text-muted-foreground">DOCUMENTATION</h2>
+            <div className="footer-links">
+              <Link to="/platform">Engine overview</Link>
+              <Link to="/security">Scoping & execution</Link>
+              <Link to="/security">Evidence handling</Link>
             </div>
           </div>
           <div>
-            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Early access
-            </h2>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              Be first to put autonomous validation on every release.
-            </p>
-            <WaitlistTrigger className="group mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">
-              Join the waitlist
-              <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <h2 className="telemetry text-muted-foreground">SECURITY COMMITMENTS</h2>
+            <div className="mt-5 space-y-3 text-xs text-muted-foreground">
+              <p>Explicit scope. Bounded execution.</p>
+              <p>Short-lived credentials.</p>
+              <p>Redacted evidence.</p>
+            </div>
+            <WaitlistTrigger className="mt-5 h-auto justify-start bg-transparent p-0 text-xs text-primary shadow-none hover:bg-transparent">
+              Request access
+              <ArrowUpRight />
             </WaitlistTrigger>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Defuse Security</p>
-          <p>Continuous coverage. Verified outcomes.</p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5 font-mono text-[9px] text-muted-foreground">
+          <p>© 2026 DEFUSE SECURITY</p>
+          <p>
+            ENGINE TRACE <span className="text-primary">●</span> ONLINE{" "}
+            <span className="mx-2">/</span> SURFACE RECON <span className="text-primary">●</span>{" "}
+            READY
+          </p>
+          <p>DESIGNED FOR THE ADVERSARIAL EDGE.</p>
         </div>
       </div>
     </footer>
