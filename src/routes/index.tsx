@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -17,6 +18,13 @@ import {
 } from "@/components/defuse/security-artifacts";
 import { WaitlistForm, WaitlistTrigger } from "@/components/defuse/waitlist";
 import { Button } from "@/components/ui/button";
+
+const SecurityCore = lazy(() =>
+  import("@/components/defuse/security-core").then((module) => ({
+    default: module.SecurityCore,
+  })),
+);
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -73,36 +81,55 @@ function Index() {
     <>
       <section className="home-hero">
         <div className="site-width">
-          <div className="hero-copy">
-            <p className="telemetry mb-6 text-primary">
-              <span className="mr-2 inline-block size-1.5 bg-primary" />
-              OFFENSIVE SECURITY ENGINEERING / PRIVATE BETA
-            </p>
-            <h1>
-              Continuous
-              <br />
-              offensive security<span className="text-primary">.</span>
-            </h1>
-            <p className="hero-description">
-              Find the attack paths your scanners can't see.
-              <br className="hidden sm:block" /> Business logic. Tenant boundaries. Reproducible
-              proof.
-            </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <WaitlistTrigger className="h-11 rounded-sm px-5">
-                Request access
-                <ArrowUpRight />
-              </WaitlistTrigger>
-              <Button asChild variant="outline" className="h-11 rounded-sm px-5">
-                <a href="#exploit-evidence">
-                  Inspect an exploit
-                  <ArrowDown />
-                </a>
-              </Button>
+          <div className="hero-main">
+            <div className="hero-copy">
+              <p className="telemetry mb-6 text-primary">
+                <span className="mr-2 inline-block size-1.5 bg-primary" />
+                OFFENSIVE SECURITY ENGINEERING / PRIVATE BETA
+              </p>
+              <h1>
+                Continuous
+                <br />
+                offensive security<span className="text-primary">.</span>
+              </h1>
+              <p className="hero-description">
+                Find the attack paths your scanners can't see.
+                <br className="hidden sm:block" /> Business logic. Tenant boundaries. Reproducible
+                proof.
+              </p>
+              <div className="hero-actions mt-7 flex flex-wrap gap-3">
+                <WaitlistTrigger className="h-11 rounded-sm px-5">
+                  Request access
+                  <ArrowUpRight />
+                </WaitlistTrigger>
+                <Button asChild variant="outline" className="h-11 rounded-sm px-5">
+                  <a href="#exploit-evidence">
+                    Inspect an exploit
+                    <ArrowDown />
+                  </a>
+                </Button>
+              </div>
+              <p className="telemetry mt-5 text-muted-foreground">
+                NO AGENT INSTALLATION <span className="mx-3 text-border">/</span> SCOPED BY YOU
+              </p>
             </div>
-            <p className="telemetry mt-5 text-muted-foreground">
-              NO AGENT INSTALLATION <span className="mx-3 text-border">/</span> SCOPED BY YOU
-            </p>
+            <ClientOnly
+              fallback={
+                <div className="security-core security-core-loading">
+                  INITIALIZING SECURITY CORE
+                </div>
+              }
+            >
+              <Suspense
+                fallback={
+                  <div className="security-core security-core-loading">
+                    INITIALIZING SECURITY CORE
+                  </div>
+                }
+              >
+                <SecurityCore />
+              </Suspense>
+            </ClientOnly>
           </div>
           <div id="exploit-evidence" className="hero-artifact">
             <div className="artifact-ruler">
