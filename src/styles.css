@@ -94,15 +94,15 @@
   --background-diffusion: linear-gradient(
       180deg,
       transparent 0%,
-      oklch(0.61 0.065 225 / 0%) 24%,
-      oklch(0.61 0.065 225 / 5%) 64%,
-      oklch(0.61 0.065 225 / 11%) 100%
+      oklch(0.827 0.171 83 / 0%) 24%,
+      oklch(0.827 0.171 83 / 4%) 58%,
+      oklch(0.711 0.166 22 / 9%) 100%
     ),
     linear-gradient(
       105deg,
-      oklch(0.827 0.171 83 / 4%) 0%,
-      transparent 42%,
-      oklch(0.711 0.166 22 / 3%) 100%
+      oklch(0.827 0.171 83 / 5%) 0%,
+      transparent 46%,
+      oklch(0.711 0.166 22 / 4%) 100%
     );
   --background-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
 }
