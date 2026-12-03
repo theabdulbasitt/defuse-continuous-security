@@ -91,6 +91,20 @@
   --background-grid-size: 100px;
   --background-grid: linear-gradient(var(--background-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--background-grid-line) 1px, transparent 1px);
+  --background-diffusion: linear-gradient(
+      180deg,
+      transparent 0%,
+      oklch(0.61 0.065 225 / 0%) 24%,
+      oklch(0.61 0.065 225 / 5%) 64%,
+      oklch(0.61 0.065 225 / 11%) 100%
+    ),
+    linear-gradient(
+      105deg,
+      oklch(0.827 0.171 83 / 4%) 0%,
+      transparent 42%,
+      oklch(0.711 0.166 22 / 3%) 100%
+    );
+  --background-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
 }
 @layer base {
   * {
@@ -142,10 +156,16 @@
 body,
 .access-section,
 footer {
-  background-image: var(--background-grid);
-  background-size: var(--background-grid-size) var(--background-grid-size);
+  background-image: var(--background-grid), var(--background-diffusion), var(--background-grain);
+  background-size:
+    var(--background-grid-size) var(--background-grid-size),
+    100% 100%,
+    100% 100%,
+    180px 180px;
   background-position: center top;
+  background-repeat: repeat, no-repeat, no-repeat, repeat;
   background-attachment: fixed;
+  background-blend-mode: normal, normal, normal, soft-light;
 }
 .site-width {
   width: 100%;
@@ -727,7 +747,7 @@ h2 {
   gap: 70px;
 }
 .access-section {
-  background: var(--secondary);
+  background-color: var(--secondary);
 }
 .access-layout {
   display: grid;
