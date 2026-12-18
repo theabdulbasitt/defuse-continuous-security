@@ -23,6 +23,7 @@ export type Database = {
           queue_number: number
           role: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
