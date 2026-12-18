@@ -34,5 +34,5 @@ use the editor.
 - Public waitlist signups go through a validated TanStack server function and the server-only privileged client; this keeps submissions private while allowing visitors to join without accounts.
 - Keep interactive security demonstrations in the shared security-artifacts module with explicitly synthetic evidence; this reuses the same technical examples without implying live product telemetry.
 - Derive access ticket IDs and referral URLs from the real queue number, preserving the existing waitlist role categories; this keeps confirmations accurate without changing private storage or implying referral rewards.
-- Render the home hero's 3D security core client-only with per-frame pointer state in refs and colors resolved from CSS design tokens; this avoids SSR/hydration failures, needless React renders, and a separate hardcoded palette.
+- Render the home hero artwork as a lightweight SVG attack-path schematic with explicitly synthetic evidence and colors resolved from CSS design tokens; this avoids a 3D runtime, hydration concerns, and a separate hardcoded palette.
 - Keep the site-wide background grid in shared CSS tokens, including opaque access and footer bands; this maintains consistent lines across pages without overlaying controls or technical artifacts.

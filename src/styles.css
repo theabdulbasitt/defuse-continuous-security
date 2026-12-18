@@ -52,27 +52,27 @@
 :root {
   color-scheme: dark;
   --radius: 0.25rem;
-  --background: oklch(0.145 0.008 265);
-  --foreground: oklch(0.968 0.003 286);
-  --card: oklch(0.172 0.011 265);
+  --background: oklch(0.145 0.018 270);
+  --foreground: oklch(0.955 0.012 255);
+  --card: oklch(0.172 0.024 270);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.198 0.012 265);
+  --popover: oklch(0.198 0.028 270);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.827 0.171 83);
-  --primary-foreground: oklch(0.145 0.008 265);
-  --secondary: oklch(0.208 0.012 265);
+  --primary: oklch(0.55 0.22 264);
+  --primary-foreground: oklch(0.975 0.008 255);
+  --secondary: oklch(0.208 0.027 270);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: oklch(0.652 0.018 286);
-  --accent: oklch(0.827 0.171 83 / 8%);
+  --muted-foreground: oklch(0.675 0.026 265);
+  --accent: oklch(0.55 0.22 264 / 12%);
   --accent-foreground: var(--primary);
   --destructive: oklch(0.637 0.208 25);
   --destructive-foreground: var(--foreground);
-  --critical: oklch(0.711 0.166 22);
+  --critical: oklch(0.68 0.19 22);
   --warning: var(--primary);
   --border: oklch(0.968 0.003 286 / 8%);
   --input: oklch(0.968 0.003 286 / 15%);
-  --ring: oklch(0.827 0.171 83 / 60%);
+  --ring: oklch(0.55 0.22 264 / 65%);
   --chart-1: var(--primary);
   --chart-2: var(--muted-foreground);
   --chart-3: var(--foreground);
@@ -89,20 +89,22 @@
   --shadow-console: 0 16px 48px oklch(0 0 0 / 18%);
   --background-grid-line: oklch(0.968 0.003 286 / 3.5%);
   --background-grid-size: 100px;
-  --background-grid: linear-gradient(var(--background-grid-line) 1px, transparent 1px),
+  --background-grid:
+    linear-gradient(var(--background-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--background-grid-line) 1px, transparent 1px);
-  --background-diffusion: linear-gradient(
+  --background-diffusion:
+    linear-gradient(
       180deg,
       transparent 0%,
-      oklch(0.827 0.171 83 / 0%) 24%,
-      oklch(0.827 0.171 83 / 4%) 58%,
-      oklch(0.711 0.166 22 / 9%) 100%
+      oklch(0.55 0.22 264 / 0%) 22%,
+      oklch(0.55 0.22 264 / 7%) 58%,
+      oklch(0.46 0.2 264 / 15%) 100%
     ),
     linear-gradient(
       105deg,
-      oklch(0.827 0.171 83 / 5%) 0%,
-      transparent 46%,
-      oklch(0.711 0.166 22 / 4%) 100%
+      oklch(0.55 0.22 264 / 6%) 0%,
+      transparent 52%,
+      oklch(0.68 0.19 22 / 3%) 100%
     );
   --background-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
 }
@@ -227,83 +229,230 @@ footer {
 .hero-actions {
   justify-content: flex-start;
 }
-.security-core {
+.attack-path-visual {
   position: relative;
   height: 480px;
   min-width: 0;
+  margin: 0;
   isolation: isolate;
   overflow: hidden;
-  cursor: crosshair;
-  touch-action: pan-y;
+  border: 1px solid var(--border);
+  background: var(--background);
 }
-.security-core::after {
-  content: "+";
+.attack-path-hud {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: -1;
-  transform: translate(-50%, -50%);
-  color: var(--input);
-  font: 80px/1 var(--font-mono);
-  pointer-events: none;
-}
-.security-core-canvas {
-  position: absolute;
-  inset: 32px -18px 30px;
-}
-.security-core-hud {
-  position: absolute;
-  left: 0;
-  right: 0;
+  left: 16px;
+  right: 16px;
   z-index: 2;
   display: flex;
   justify-content: space-between;
   gap: 16px;
   color: var(--muted-foreground);
   font: 8px/1.6 var(--font-mono);
+  letter-spacing: 0.04em;
   pointer-events: none;
 }
-.security-core-hud-top {
-  top: 12px;
-  padding-bottom: 10px;
+.attack-path-hud-top {
+  top: 13px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--border);
 }
-.security-core-hud-top span:first-child,
-.security-core-hud-bottom span:last-child {
+.attack-path-hud-top span:first-child,
+.attack-path-hud-bottom span:last-child {
   color: var(--primary);
 }
-.security-core-hud-bottom {
+.attack-path-hud-bottom {
   bottom: 12px;
-  padding-top: 10px;
+  padding-top: 11px;
   border-top: 1px solid var(--border);
 }
-.security-core-status {
+.attack-path-canvas {
   position: absolute;
-  top: 62px;
-  right: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 8px;
-  border: 1px solid var(--border);
-  background: var(--background);
-  color: var(--muted-foreground);
-  font: 7px/1.4 var(--font-mono);
+  inset: 43px 0 41px;
+}
+.attack-path-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.attack-map-background {
+  fill: var(--background);
+}
+.attack-dot {
+  fill: var(--primary);
+}
+.attack-grid-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 0.5;
+  opacity: 0.07;
+}
+.attack-lane {
+  fill: none;
+  stroke: var(--input);
+  stroke-width: 0.75;
+  stroke-dasharray: 2 7;
+}
+.map-lane-label,
+.map-node-title,
+.map-node-meta,
+.map-annotation,
+.map-request,
+.map-response {
+  font-family: var(--font-mono);
   pointer-events: none;
 }
-.security-core-status-mark {
-  width: 4px;
-  height: 4px;
+.map-lane-label {
+  fill: var(--muted-foreground);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+.attack-route-base,
+.attack-route,
+.attack-route-pulse {
+  fill: none;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.attack-route-base {
+  stroke: var(--secondary);
+  stroke-width: 8;
+}
+.attack-route {
+  stroke: var(--primary);
+  stroke-width: 2.25;
+}
+.attack-route-pulse {
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+  stroke-dasharray: 58 842;
+  animation: attack-trace 7s linear infinite;
+}
+.attack-origin {
+  fill: var(--primary);
+}
+.attack-endpoint {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.map-node > rect:first-child {
+  fill: var(--popover);
+  stroke: var(--input);
+  stroke-width: 1;
+}
+.map-node-signal {
+  fill: var(--primary);
+}
+.map-node-critical > rect:first-child {
+  stroke: var(--critical);
+  stroke-opacity: 0.55;
+}
+.map-node-critical .map-node-signal {
+  fill: var(--critical);
+}
+.map-node-title {
+  fill: var(--foreground);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.map-node-meta {
+  fill: var(--muted-foreground);
+  font-size: 8px;
+}
+.map-node-corner {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.25;
+}
+.map-node-critical .map-node-corner {
+  stroke: var(--critical);
+}
+.attack-finding-link {
+  fill: none;
+  stroke: var(--critical);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.attack-finding-node {
+  fill: var(--background);
+  stroke: var(--critical);
+  stroke-width: 2;
+}
+.map-annotation {
+  fill: var(--critical);
+  font-size: 7px;
+  letter-spacing: 0.09em;
+}
+.map-request,
+.map-response {
+  font-size: 8px;
+}
+.map-request {
+  fill: var(--muted-foreground);
+}
+.map-response {
+  fill: var(--critical);
+}
+.attack-path-finding {
+  position: absolute;
+  right: 18px;
+  bottom: 54px;
+  z-index: 3;
+  width: 286px;
+  padding: 13px 14px 12px;
+  border: 1px solid var(--input);
+  border-top: 2px solid var(--critical);
+  background: var(--popover);
+  box-shadow: var(--shadow-console);
+}
+.attack-finding-heading,
+.attack-finding-proof {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+.attack-finding-heading {
+  color: var(--muted-foreground);
+}
+.attack-severity {
+  color: var(--critical);
+}
+.attack-path-finding strong {
+  display: block;
+  margin: 9px 0 12px;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.attack-finding-proof {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.attack-finding-proof span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+}
+.attack-finding-proof i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
   background: var(--primary);
 }
-.security-core-loading {
-  display: grid;
-  place-items: center;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  color: var(--muted-foreground);
-  font: 8px/1.6 var(--font-mono);
+@keyframes attack-trace {
+  to {
+    stroke-dashoffset: -900;
+  }
 }
 .hero-artifact {
   position: relative;
@@ -898,7 +1047,7 @@ h2 {
   .hero-copy h1 {
     font-size: 56px;
   }
-  .security-core {
+  .attack-path-visual {
     height: 430px;
   }
   .console-body {
@@ -949,12 +1098,12 @@ h2 {
   .hero-copy h1 {
     font-size: 48px;
   }
-  .security-core {
+  .attack-path-visual {
     height: 390px;
     margin: 0 -10px 22px;
   }
-  .security-core-status {
-    top: 54px;
+  .attack-path-finding {
+    bottom: 50px;
   }
   .hero-description {
     font-size: 14px;
@@ -1079,17 +1228,29 @@ h2 {
   .hero-copy {
     padding-top: 35px;
   }
-  .security-core {
-    height: 335px;
+  .attack-path-visual {
+    height: 370px;
   }
-  .security-core-hud-bottom span:first-child {
+  .attack-path-hud {
+    left: 11px;
+    right: 11px;
+    font-size: 7px;
+  }
+  .attack-path-hud-bottom span:first-child {
     display: none;
   }
-  .security-core-hud-bottom {
+  .attack-path-hud-bottom {
     justify-content: flex-end;
   }
-  .security-core-status {
-    font-size: 6px;
+  .attack-path-finding {
+    left: 16px;
+    right: 16px;
+    bottom: 48px;
+    width: auto;
+  }
+  .map-request,
+  .map-response {
+    display: none;
   }
   .hero-description {
     font-size: 13px;

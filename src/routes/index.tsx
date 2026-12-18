@@ -1,5 +1,5 @@
-import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { AttackPathVisual } from "@/components/defuse/attack-path-visual";
 import {
   ArrowDown,
   ArrowRight,
@@ -18,12 +18,6 @@ import {
 } from "@/components/defuse/security-artifacts";
 import { WaitlistForm, WaitlistTrigger } from "@/components/defuse/waitlist";
 import { Button } from "@/components/ui/button";
-
-const SecurityCore = lazy(() =>
-  import("@/components/defuse/security-core").then((module) => ({
-    default: module.SecurityCore,
-  })),
-);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -113,23 +107,7 @@ function Index() {
                 NO AGENT INSTALLATION <span className="mx-3 text-border">/</span> SCOPED BY YOU
               </p>
             </div>
-            <ClientOnly
-              fallback={
-                <div className="security-core security-core-loading">
-                  INITIALIZING SECURITY CORE
-                </div>
-              }
-            >
-              <Suspense
-                fallback={
-                  <div className="security-core security-core-loading">
-                    INITIALIZING SECURITY CORE
-                  </div>
-                }
-              >
-                <SecurityCore />
-              </Suspense>
-            </ClientOnly>
+            <AttackPathVisual />
           </div>
           <div id="exploit-evidence" className="hero-artifact">
             <div className="artifact-ruler">
