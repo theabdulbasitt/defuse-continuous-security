@@ -8,9 +8,10 @@
 - [x] Replace the 3D hero with a Trident-inspired flat attack-path schematic
 - [x] Shift the shared palette and background diffusion from amber to cobalt blue
 - [x] Verify the redesigned hero and palette on desktop and mobile
-- [ ] Add alternating cobalt and white sections across the site
-- [ ] Add illustrated Black-box, White-box, and PR review service cards
-- [ ] Apply the reference-inspired rough pixel texture throughout the site
-- [ ] Verify alternating sections, service cards, and forms on desktop and mobile
-- [ ] Verify desktop/mobile, artifact interactions, and real signup storage (blocked: workspace credits exhausted)
+- [x] Add alternating cobalt and white sections across the site
+- [x] Add illustrated Black-box, White-box, and PR review service cards
+- [x] Apply the reference-inspired rough pixel texture throughout the site
+- [x] Remove the decorative left and right page-edge borders
+- [x] Verify alternating sections, service cards, and forms on desktop and mobile
+- [ ] Recheck real signup storage end-to-end (unchanged in this visual redesign)
 - [ ] Enable owner signup alerts after a sending domain is verified (existing launch dependency)

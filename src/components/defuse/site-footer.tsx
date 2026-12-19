@@ -4,7 +4,7 @@ import { Logo } from "@/components/defuse/logo";
 import { WaitlistTrigger } from "@/components/defuse/waitlist";
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card">
+    <footer className="section-band band-blue border-t border-border">
       <div className="site-width py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>

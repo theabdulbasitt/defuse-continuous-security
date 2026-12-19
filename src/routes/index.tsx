@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ServicePaths } from "@/components/defuse/service-paths";
 import { AttackPathVisual } from "@/components/defuse/attack-path-visual";
 import {
   ArrowDown,
@@ -73,7 +74,7 @@ const faqs = [
 function Index() {
   return (
     <>
-      <section className="home-hero">
+      <section className="home-hero section-band band-blue">
         <div className="site-width">
           <div className="hero-main">
             <div className="hero-copy">
@@ -107,75 +108,82 @@ function Index() {
                 NO AGENT INSTALLATION <span className="mx-3 text-border">/</span> SCOPED BY YOU
               </p>
             </div>
-            <AttackPathVisual />
+            <div className="technical-surface">
+              <AttackPathVisual />
+            </div>
           </div>
           <div id="exploit-evidence" className="hero-artifact">
             <div className="artifact-ruler">
               <span>01 / FROM SESSION TO EXPLOIT</span>
               <span>THE PROOF IS THE PRODUCT</span>
             </div>
-            <ExploitInspector compact />
+            <div className="technical-surface">
+              <ExploitInspector compact />
+            </div>
+          </div>
+        </div>
+        <div className="signal-band">
+          <div className="site-width grid gap-5 py-6 sm:grid-cols-3">
+            <div>
+              <span className="signal-number">01</span>
+              <span>Discover the exposed surface</span>
+            </div>
+            <div>
+              <span className="signal-number">02</span>
+              <span>Test the authorization boundary</span>
+            </div>
+            <div>
+              <span className="signal-number">03</span>
+              <span>Prove the exploit. Verify the fix.</span>
+            </div>
           </div>
         </div>
       </section>
-      <section className="signal-band">
-        <div className="site-width grid gap-5 py-6 sm:grid-cols-3">
-          <div>
-            <span className="signal-number">01</span>
-            <span>Discover the exposed surface</span>
+      <ServicePaths />
+      <section className="section-band band-blue">
+        <div className="section-space site-width">
+          <SectionLabel number="01">BUSINESS LOGIC, NOT SIGNATURES</SectionLabel>
+          <div className="section-heading-row">
+            <h2>
+              A valid session.
+              <br />
+              An invalid permission.
+            </h2>
+            <p>
+              A scanner sees a successful request. An attacker sees another tenant's invoice. Defuse
+              is being built to understand the difference—with identity-aware tests and the evidence
+              to back them up.
+            </p>
           </div>
-          <div>
-            <span className="signal-number">02</span>
-            <span>Test the authorization boundary</span>
-          </div>
-          <div>
-            <span className="signal-number">03</span>
-            <span>Prove the exploit. Verify the fix.</span>
+          <div className="technical-facts">
+            <div>
+              <span className="telemetry text-primary">[ IDENTITY CONTEXT ]</span>
+              <h3>One endpoint. Two perspectives.</h3>
+              <p>
+                Compare users, roles, and tenants—not just payloads. Expose authorization gaps that
+                disappear inside a single session.
+              </p>
+            </div>
+            <div>
+              <span className="telemetry text-critical">[ VERIFIED IMPACT ]</span>
+              <h3>Requests you can reproduce.</h3>
+              <p>
+                Trace the complete path from authorized baseline to cross-tenant access. Every
+                example shows what should have happened and what did.
+              </p>
+            </div>
+            <div>
+              <span className="telemetry text-muted-foreground">[ ENGINEERING HANDOFF ]</span>
+              <h3>Enough context to fix it.</h3>
+              <p>
+                Endpoint, identity, object, and response. The same artifact supports triage,
+                remediation, and regression testing.
+              </p>
+            </div>
           </div>
         </div>
       </section>
-      <section className="section-space site-width">
-        <SectionLabel number="01">BUSINESS LOGIC, NOT SIGNATURES</SectionLabel>
-        <div className="section-heading-row">
-          <h2>
-            A valid session.
-            <br />
-            An invalid permission.
-          </h2>
-          <p>
-            A scanner sees a successful request. An attacker sees another tenant's invoice. Defuse
-            is being built to understand the difference—with identity-aware tests and the evidence
-            to back them up.
-          </p>
-        </div>
-        <div className="technical-facts">
-          <div>
-            <span className="telemetry text-primary">[ IDENTITY CONTEXT ]</span>
-            <h3>One endpoint. Two perspectives.</h3>
-            <p>
-              Compare users, roles, and tenants—not just payloads. Expose authorization gaps that
-              disappear inside a single session.
-            </p>
-          </div>
-          <div>
-            <span className="telemetry text-critical">[ VERIFIED IMPACT ]</span>
-            <h3>Requests you can reproduce.</h3>
-            <p>
-              Trace the complete path from authorized baseline to cross-tenant access. Every example
-              shows what should have happened and what did.
-            </p>
-          </div>
-          <div>
-            <span className="telemetry text-muted-foreground">[ ENGINEERING HANDOFF ]</span>
-            <h3>Enough context to fix it.</h3>
-            <p>
-              Endpoint, identity, object, and response. The same artifact supports triage,
-              remediation, and regression testing.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section className="border-y border-border bg-card/40">
+      <section className="section-band band-white">
         <div className="site-width section-space">
           <SectionLabel number="02">DISCOVER / REMEDIATE</SectionLabel>
           <div className="section-heading-row">
@@ -195,7 +203,9 @@ function Index() {
                 <h3 className="text-sm font-medium">The surface beyond your inventory</h3>
                 <GitBranch className="size-4 text-primary" />
               </div>
-              <SurfaceGraph />
+              <div className="technical-surface">
+                <SurfaceGraph />
+              </div>
               <p className="artifact-caption">
                 Untracked endpoints are still endpoints. Map shadow APIs, staging hosts, and schema
                 exposure inside your authorized scope.
@@ -206,7 +216,9 @@ function Index() {
                 <h3 className="text-sm font-medium">Fix the boundary in the code</h3>
                 <span className="telemetry text-primary">+7 / −1</span>
               </div>
-              <RemediationDiff />
+              <div className="technical-surface">
+                <RemediationDiff />
+              </div>
               <p className="artifact-caption">
                 Bind object retrieval to the authenticated tenant. Replay the original request
                 against the patch to verify isolation.
@@ -219,25 +231,30 @@ function Index() {
           </Link>
         </div>
       </section>
-      <section className="site-width section-space">
-        <SectionLabel number="03">A DIFFERENT ASSESSMENT MODEL</SectionLabel>
-        <div className="section-heading-row">
-          <h2>
-            Software moves.
-            <br />
-            Your security should, too.
-          </h2>
-          <p>
-            Annual assessments have a place. Pattern matching has a place. Neither was built to
-            continuously reason about your application's authorization logic.
+      <section className="section-band band-blue">
+        <div className="site-width section-space">
+          <SectionLabel number="03">A DIFFERENT ASSESSMENT MODEL</SectionLabel>
+          <div className="section-heading-row">
+            <h2>
+              Software moves.
+              <br />
+              Your security should, too.
+            </h2>
+            <p>
+              Annual assessments have a place. Pattern matching has a place. Neither was built to
+              continuously reason about your application's authorization logic.
+            </p>
+          </div>
+          <div className="technical-surface">
+            <ComparisonMatrix />
+          </div>
+          <p className="mt-4 font-mono text-[9px] text-muted-foreground">
+            DEFUSE COLUMN REPRESENTS THE PLANNED ENGINE CAPABILITIES. COVERAGE DEPENDS ON YOUR
+            SCOPE.
           </p>
         </div>
-        <ComparisonMatrix />
-        <p className="mt-4 font-mono text-[9px] text-muted-foreground">
-          DEFUSE COLUMN REPRESENTS THE PLANNED ENGINE CAPABILITIES. COVERAGE DEPENDS ON YOUR SCOPE.
-        </p>
       </section>
-      <section className="border-y border-border bg-card/40">
+      <section className="section-band band-white">
         <div className="site-width section-space">
           <SectionLabel number="04">EXPLICIT SCOPE / BOUNDED EXECUTION</SectionLabel>
           <div className="safety-layout">
@@ -271,32 +288,36 @@ function Index() {
                 </Link>
               </Button>
             </div>
-            <ScopePolicy />
+            <div className="technical-surface">
+              <ScopePolicy />
+            </div>
           </div>
         </div>
       </section>
-      <section className="site-width section-space">
-        <SectionLabel number="05">BEFORE YOU REQUEST ACCESS</SectionLabel>
-        <div className="faq-layout">
-          <h2>
-            The practical
-            <br />
-            questions.
-          </h2>
-          <div className="divide-y divide-border border-y border-border">
-            {faqs.map(([q, a], i) => (
-              <details key={q} open={i === 0} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium">
-                  {q}
-                  <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="pb-5 pr-5 text-sm leading-7 text-muted-foreground">{a}</p>
-              </details>
-            ))}
+      <section className="section-band band-blue">
+        <div className="site-width section-space">
+          <SectionLabel number="05">BEFORE YOU REQUEST ACCESS</SectionLabel>
+          <div className="faq-layout">
+            <h2>
+              The practical
+              <br />
+              questions.
+            </h2>
+            <div className="divide-y divide-border border-y border-border">
+              {faqs.map(([q, a], i) => (
+                <details key={q} open={i === 0} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-medium">
+                    {q}
+                    <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-5 pr-5 text-sm leading-7 text-muted-foreground">{a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
-      <section className="access-section border-t border-border">
+      <section className="access-section section-band band-white">
         <div className="site-width section-space">
           <SectionLabel number="06">DEVELOPER ACCESS / COHORT 01</SectionLabel>
           <div className="access-layout">

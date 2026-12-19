@@ -13,7 +13,7 @@ const navigation = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
+    <header className="band-blue site-header sticky top-0 z-50 border-b border-border">
       <div className="site-width flex h-16 items-center justify-between gap-5">
         <div className="flex items-center gap-8">
           <Logo />

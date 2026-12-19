@@ -27,6 +27,7 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <InfoPage
+      showServicePaths
       eyebrow="continuous coverage"
       title="Security coverage, from endpoint to evidence."
       description="Defuse is being built to cover the full security validation lifecycle, from the first deployed endpoint to the evidence your auditor needs."
