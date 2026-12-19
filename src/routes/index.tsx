@@ -112,15 +112,6 @@ function Index() {
               <AttackPathVisual />
             </div>
           </div>
-          <div id="exploit-evidence" className="hero-artifact">
-            <div className="artifact-ruler">
-              <span>01 / FROM SESSION TO EXPLOIT</span>
-              <span>THE PROOF IS THE PRODUCT</span>
-            </div>
-            <div className="technical-surface">
-              <ExploitInspector compact />
-            </div>
-          </div>
         </div>
         <div className="signal-band">
           <div className="site-width grid gap-5 py-6 sm:grid-cols-3">
@@ -154,6 +145,15 @@ function Index() {
               is being built to understand the difference—with identity-aware tests and the evidence
               to back them up.
             </p>
+          </div>
+          <div id="exploit-evidence" className="hero-artifact">
+            <div className="artifact-ruler">
+              <span>FROM SESSION TO EXPLOIT</span>
+              <span>ILLUSTRATIVE ENGINE EVIDENCE</span>
+            </div>
+            <div className="technical-surface">
+              <ExploitInspector compact />
+            </div>
           </div>
           <div className="technical-facts">
             <div>

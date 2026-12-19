@@ -1,5 +1,9 @@
 # Defuse roadmap
 
+- [ ] Refine the visual hierarchy, harmonize evidence panels, and reduce texture
+- [ ] Give each main section a full-screen minimum height
+- [ ] Check the refreshed pages on desktop and mobile
+
 - [x] Redesign all pages and shared navigation in the industrial security design
 - [x] Build interactive exploit, remediation, discovery, and comparison artifacts
 - [x] Redesign the waitlist as an access ticket with referral copying; preserve private storage
